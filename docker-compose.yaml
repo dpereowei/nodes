@@ -47,6 +47,17 @@ services:
       - postgres_n8n
       - redis
       
+  api:
+    build:
+      context: ./services
+      dockerfile: Dockerfile
+    environment:
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL}
+    depends_on:
+      - postgres_app
+      - n8n
+      - redis
+        
 volumes:
   pg_n8n_data:
   pg_app_data:
